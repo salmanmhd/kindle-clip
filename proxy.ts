@@ -27,6 +27,8 @@ export default auth((req) => {
     // Authenticated with its own per-user Bearer token instead of a session cookie,
     // for an unattended client (e.g. a script on the Kindle) that can't hold one.
     nextUrl.pathname === '/api/kindle-sync' ||
+    // Same Bearer token, read-only, for the desktop wallpaper script.
+    nextUrl.pathname === '/api/desktop-feed' ||
     nextUrl.pathname === '/robots.txt' ||
     nextUrl.pathname === '/sitemap.xml' ||
     nextUrl.pathname === '/opengraph-image' ||
